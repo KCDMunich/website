@@ -92,6 +92,8 @@ describe('sponsor edition display', () => {
       expect(upcoming).toContain('>Evening Event<');
       expect(upcoming).toContain('>Organizers<');
       expect(upcoming).toContain('aria-label="APE Factory"');
+      expect(upcoming).toContain('src="/icons-src/apefactory.png"');
+      expect(upcoming).not.toContain('/_next/image');
       expect(upcoming).toContain('aria-label="Liquid Reply"');
       expect(upcoming).toContain('aria-label="white duck GmbH"');
       expect(upcoming).not.toContain('aria-label="Broadcom"');
@@ -99,6 +101,8 @@ describe('sponsor edition display', () => {
       expect(archive).toContain('<h3 id="sponsors-2026-title"');
       expect(archive).toContain('2026 partners');
       expect(archive).toContain('alt="Broadcom"');
+      expect(archive).toContain('src="/icons-src/apefactory.png"');
+      expect(archive).not.toContain('/_next/image');
       expect(archive).not.toContain('<a ');
       expect(archive).not.toContain('>Platinum<');
       expect(archive).not.toContain('>Organizers<');
