@@ -3,12 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { getSponsorsForEdition, sponsorsByEdition } from './sponsors-data';
 
 describe('sponsors by edition', () => {
-  it('preserves the 2026 archive without presenting it as confirmed 2027 partners', () => {
+  it('keeps the 2026 archive separate from confirmed 2027 partners', () => {
     const archive = getSponsorsForEdition(2026);
+    const upcoming = getSponsorsForEdition(2027);
 
     expect(archive).toHaveLength(19);
     expect(archive).toContainEqual(expect.objectContaining({ name: 'Broadcom', tier: 'platinum' }));
-    expect(getSponsorsForEdition(2027)).toEqual([]);
+    expect(upcoming).toEqual([
+      expect.objectContaining({ name: 'APE Factory', tier: 'gold' }),
+      expect.objectContaining({ name: 'APE Factory', tier: 'evening' }),
+      expect.objectContaining({ name: 'Liquid Reply', tier: 'organizer' }),
+      expect.objectContaining({ name: 'white duck GmbH', tier: 'organizer' }),
+    ]);
   });
 
   it('sorts each edition by name without mutating its configuration', () => {

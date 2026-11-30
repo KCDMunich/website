@@ -51,8 +51,13 @@ describe('sponsorship recruitment actions', () => {
 
 describe('sponsor edition display', () => {
   it.each(['recruiting', 'closed'] as const)(
-    'keeps the empty 2027 list hidden and the archive visible in %s mode',
+    'keeps an empty 2027 list hidden and the archive visible in %s mode',
     (phase) => {
+      const getSponsors = sponsorData.getSponsorsForEdition;
+      vi.spyOn(sponsorData, 'getSponsorsForEdition').mockImplementation((edition) =>
+        edition === 2027 ? [] : getSponsors(edition)
+      );
+
       const html = renderToStaticMarkup(<Sponsors phase={phase} />);
 
       expect(html).toContain('id="sponsors"');
@@ -78,29 +83,26 @@ describe('sponsor edition display', () => {
   it.each(['recruiting', 'closed'] as const)(
     'shows confirmed upcoming partners separately from the archive in %s mode',
     (phase) => {
-      const getSponsors = sponsorData.getSponsorsForEdition;
-      vi.spyOn(sponsorData, 'getSponsorsForEdition').mockImplementation((edition) =>
-        edition === 2027
-          ? [
-              {
-                name: 'Confirmed partner',
-                icon: '/icons-src/example.svg',
-                url: 'https://example.com',
-                tier: 'gold',
-              },
-            ]
-          : getSponsors(edition)
-      );
-
       const html = renderToStaticMarkup(<Sponsors phase={phase} />);
       const [, upcoming, archive] = html.split('<div role="group"');
 
+      expect(upcoming).toContain('id="sponsors-2027-title"');
       expect(upcoming).toContain('2027 partners');
-      expect(upcoming).toContain('aria-label="Confirmed partner"');
+      expect(upcoming).toContain('>Gold<');
+      expect(upcoming).toContain('>Evening Event<');
+      expect(upcoming).toContain('>Organizers<');
+      expect(upcoming).toContain('aria-label="APE Factory"');
+      expect(upcoming).toContain('aria-label="Liquid Reply"');
+      expect(upcoming).toContain('aria-label="white duck GmbH"');
       expect(upcoming).not.toContain('aria-label="Broadcom"');
+      expect(archive).toContain('id="sponsors-2026-title"');
+      expect(archive).toContain('<h3 id="sponsors-2026-title"');
       expect(archive).toContain('2026 partners');
-      expect(archive).toContain('aria-label="Broadcom"');
-      expect(archive).not.toContain('aria-label="Confirmed partner"');
+      expect(archive).toContain('alt="Broadcom"');
+      expect(archive).not.toContain('<a ');
+      expect(archive).not.toContain('>Platinum<');
+      expect(archive).not.toContain('>Organizers<');
+      expect(archive.match(/alt="Eon"/g)).toHaveLength(1);
       expect(html.includes('Help shape the next CNS Munich')).toBe(phase === 'recruiting');
       expect(html.includes('Sponsor prospectus')).toBe(phase === 'recruiting');
       expect(html.includes('Register your interest')).toBe(phase === 'recruiting');

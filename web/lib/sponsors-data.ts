@@ -93,10 +93,10 @@ export const sponsorsByEdition: Partial<Record<number, readonly Sponsor[]>> = {
   2026: [
     {
       name: 'APE Factory',
-      icon: '/icons-src/apefactory.svg',
-      url: 'https://www.apefactory.com/de',
+      icon: '/icons-src/apefactory.png',
+      url: 'https://www.apefactory.com/',
       tier: 'gold',
-      logoRatio: 1,
+      logoRatio: 8.53,
     },
     {
       name: 'Broadcom',
@@ -237,7 +237,36 @@ export const sponsorsByEdition: Partial<Record<number, readonly Sponsor[]>> = {
       logoRatio: 3.54,
     },
   ],
-  2027: [],
+  2027: [
+    {
+      name: 'APE Factory',
+      icon: '/icons-src/apefactory.png',
+      url: 'https://www.apefactory.com/',
+      tier: 'gold',
+      logoRatio: 8.53,
+    },
+    {
+      name: 'APE Factory',
+      icon: '/icons-src/apefactory.png',
+      url: 'https://www.apefactory.com/',
+      tier: 'evening',
+      logoRatio: 8.53,
+    },
+    {
+      name: 'Liquid Reply',
+      icon: '/icons-src/liquid.png',
+      url: 'https://www.reply.com/liquid-reply/en/',
+      tier: 'organizer',
+      logoRatio: 2.3,
+    },
+    {
+      name: 'white duck GmbH',
+      icon: '/icons-src/whiteduck.png',
+      url: 'https://www.whiteduck.de/',
+      tier: 'organizer',
+      logoRatio: 3.75,
+    },
+  ],
 };
 
 export function getSponsorsForEdition(edition: number): readonly Sponsor[] {
