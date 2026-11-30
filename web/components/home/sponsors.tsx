@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils';
 import type { SponsorshipPhase } from '@/lib/site-state-types';
 
 const SPONSOR_CELL_SIZE = 'h-[100px] w-[200px] sm:w-[220px]';
+const COMPACT_SPONSOR_CELL_SIZE = 'h-[56px] w-[124px] sm:h-[60px] sm:w-[136px]';
 
 const TIER_LOGO_CLASS: Partial<Record<SponsorTier, string>> = {
   platinum: 'max-h-[72px] max-w-[210px] sm:max-h-[78px] sm:max-w-[228px]',
@@ -29,14 +30,51 @@ const TIER_LOGO_CLASS: Partial<Record<SponsorTier, string>> = {
 };
 
 const DEFAULT_LOGO_CLASS = 'max-h-[56px] max-w-[168px] sm:max-h-[60px] sm:max-w-[180px]';
+const COMPACT_LOGO_CLASS = 'max-h-[32px] max-w-[104px] sm:max-h-[36px] sm:max-w-[116px]';
 
 type SponsorsProps = {
   phase: SponsorshipPhase;
   tone?: SectionTone;
 };
 
-function SponsorLogoCard({ sponsor }: { sponsor: Sponsor }) {
+function deduplicateSponsors(sponsors: readonly Sponsor[]): Sponsor[] {
+  const seen = new Set<string>();
+  return sponsors.filter((sponsor) => {
+    const key = sponsor.name.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function SponsorLogoCard({
+  sponsor,
+  compact = false,
+}: {
+  sponsor: Sponsor;
+  compact?: boolean;
+}) {
   const logoSize = getLogoSize(sponsor);
+
+  if (compact) {
+    return (
+      <div
+        className={cn(
+          'flex items-center justify-center rounded-xl px-3 py-2',
+          COMPACT_SPONSOR_CELL_SIZE
+        )}
+      >
+        <Image
+          src={sponsor.icon}
+          alt={sponsor.name}
+          width={logoSize.width}
+          height={logoSize.height}
+          className={cn('w-auto object-contain opacity-60 grayscale', COMPACT_LOGO_CLASS)}
+        />
+      </div>
+    );
+  }
+
   const logoClass = TIER_LOGO_CLASS[sponsor.tier] ?? DEFAULT_LOGO_CLASS;
 
   return (
@@ -97,12 +135,47 @@ function SponsorEditionGroup({
   edition,
   sponsors,
   archive = false,
+  compact = false,
 }: {
   edition: number;
   sponsors: readonly Sponsor[];
   archive?: boolean;
+  compact?: boolean;
 }) {
   if (sponsors.length === 0) return null;
+
+  if (compact) {
+    const uniqueSponsors = deduplicateSponsors(sponsors);
+
+    return (
+      <div
+        role="group"
+        aria-labelledby={`sponsors-${edition}-title`}
+        className="border-t border-primary/10 pt-12"
+      >
+        <MotionReveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <h3
+              id={`sponsors-${edition}-title`}
+              className="font-heading text-xl font-semibold tracking-tight text-primary/85 sm:text-2xl"
+            >
+              Thank you to our {edition} partners
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              These organizations helped make two days of learning, connection, and community in
+              Munich possible.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-7 flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6 sm:gap-y-3">
+            {uniqueSponsors.map((sponsor) => (
+              <SponsorLogoCard key={sponsor.name} sponsor={sponsor} compact />
+            ))}
+          </div>
+        </MotionReveal>
+      </div>
+    );
+  }
 
   const visibleTiers = TIER_ORDER.filter((tier) =>
     sponsors.some((sponsor) => sponsor.tier === tier)
@@ -230,6 +303,7 @@ export function Sponsors({ phase, tone = 'default' }: SponsorsProps) {
           edition={EVENT_CONFIG.archive.edition}
           sponsors={archiveSponsors}
           archive
+          compact={upcomingSponsors.length > 0}
         />
       </div>
     </Section>
