@@ -69,6 +69,7 @@ function SponsorLogoCard({
           alt={sponsor.name}
           width={logoSize.width}
           height={logoSize.height}
+          unoptimized
           className={cn('w-auto object-contain opacity-60 grayscale', COMPACT_LOGO_CLASS)}
         />
       </div>
@@ -93,6 +94,7 @@ function SponsorLogoCard({
         alt={sponsor.name}
         width={logoSize.width}
         height={logoSize.height}
+        unoptimized
         className={cn(
           'w-auto object-contain opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100',
           logoClass
