@@ -158,7 +158,7 @@ export const sponsorsByEdition: Partial<Record<number, readonly Sponsor[]>> = {
       icon: '/icons-src/germantech.svg',
       url: 'https://germantechjobs.de/',
       tier: 'partner',
-      logoRatio: 1.6,
+      logoRatio: 1.8,
     },
     {
       name: 'Grafana Labs',
@@ -251,6 +251,13 @@ export const sponsorsByEdition: Partial<Record<number, readonly Sponsor[]>> = {
       url: 'https://www.apefactory.com/',
       tier: 'evening',
       logoRatio: 8.53,
+    },
+    {
+      name: 'GermanTechJobs',
+      icon: '/icons-src/germantech.svg',
+      url: 'https://germantechjobs.de/',
+      tier: 'partner',
+      logoRatio: 1.8,
     },
     {
       name: 'Liquid Reply',

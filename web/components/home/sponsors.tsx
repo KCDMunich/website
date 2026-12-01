@@ -21,15 +21,16 @@ import { SECTION_TONE_CLASS, type SectionTone } from '@/lib/section-backgrounds'
 import { cn } from '@/lib/utils';
 import type { SponsorshipPhase } from '@/lib/site-state-types';
 
-const SPONSOR_CELL_SIZE = 'h-[100px] w-[200px] sm:w-[220px]';
+const SPONSOR_CELL_SIZE = 'h-[100px] w-[220px] sm:w-[260px]';
 const COMPACT_SPONSOR_CELL_SIZE = 'h-[56px] w-[124px] sm:h-[60px] sm:w-[136px]';
 
 const TIER_LOGO_CLASS: Partial<Record<SponsorTier, string>> = {
-  platinum: 'max-h-[72px] max-w-[210px] sm:max-h-[78px] sm:max-w-[228px]',
-  gold: 'max-h-[64px] max-w-[190px] sm:max-h-[68px] sm:max-w-[200px]',
+  platinum: 'max-h-[72px] max-w-[210px] sm:max-h-[78px] sm:max-w-[250px]',
+  gold: 'max-h-[64px] max-w-[210px] sm:max-h-[68px] sm:max-w-[240px]',
+  evening: 'max-h-[56px] max-w-[190px] sm:max-h-[62px] sm:max-w-[220px]',
 };
 
-const DEFAULT_LOGO_CLASS = 'max-h-[56px] max-w-[168px] sm:max-h-[60px] sm:max-w-[180px]';
+const DEFAULT_LOGO_CLASS = 'max-h-[52px] max-w-[164px] sm:max-h-[56px] sm:max-w-[176px]';
 const COMPACT_LOGO_CLASS = 'max-h-[32px] max-w-[104px] sm:max-h-[36px] sm:max-w-[116px]';
 
 type SponsorsProps = {
@@ -70,7 +71,7 @@ function SponsorLogoCard({
           width={logoSize.width}
           height={logoSize.height}
           unoptimized
-          className={cn('w-auto object-contain opacity-60 grayscale', COMPACT_LOGO_CLASS)}
+          className={cn('h-auto w-auto object-contain opacity-60 grayscale', COMPACT_LOGO_CLASS)}
         />
       </div>
     );
@@ -96,7 +97,7 @@ function SponsorLogoCard({
         height={logoSize.height}
         unoptimized
         className={cn(
-          'w-auto object-contain opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100',
+          'h-auto w-auto object-contain opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100',
           logoClass
         )}
       />

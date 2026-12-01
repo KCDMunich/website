@@ -90,8 +90,10 @@ describe('sponsor edition display', () => {
       expect(upcoming).toContain('2027 partners');
       expect(upcoming).toContain('>Gold<');
       expect(upcoming).toContain('>Evening Event<');
+      expect(upcoming).toContain('>Community &amp; Media Partners<');
       expect(upcoming).toContain('>Organizers<');
       expect(upcoming).toContain('aria-label="APE Factory"');
+      expect(upcoming).toContain('aria-label="GermanTechJobs"');
       expect(upcoming).toContain('src="/icons-src/apefactory.png"');
       expect(upcoming).not.toContain('/_next/image');
       expect(upcoming).toContain('aria-label="Liquid Reply"');
