@@ -260,6 +260,13 @@ export const sponsorsByEdition: Partial<Record<number, readonly Sponsor[]>> = {
       logoRatio: 1.8,
     },
     {
+      name: 'JetBrains',
+      icon: '/icons-src/jetbrains.png',
+      url: 'https://www.jetbrains.com/',
+      tier: 'partner',
+      logoRatio: 4.66,
+    },
+    {
       name: 'Liquid Reply',
       icon: '/icons-src/liquid.png',
       url: 'https://www.reply.com/liquid-reply/en/',

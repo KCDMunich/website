@@ -94,6 +94,8 @@ describe('sponsor edition display', () => {
       expect(upcoming).toContain('>Organizers<');
       expect(upcoming).toContain('aria-label="APE Factory"');
       expect(upcoming).toContain('aria-label="GermanTechJobs"');
+      expect(upcoming).toContain('aria-label="JetBrains"');
+      expect(upcoming).toContain('src="/icons-src/jetbrains.png"');
       expect(upcoming).toContain('src="/icons-src/apefactory.png"');
       expect(upcoming).not.toContain('/_next/image');
       expect(upcoming).toContain('aria-label="Liquid Reply"');

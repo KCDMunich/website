@@ -13,6 +13,7 @@ describe('sponsors by edition', () => {
       expect.objectContaining({ name: 'APE Factory', tier: 'gold' }),
       expect.objectContaining({ name: 'APE Factory', tier: 'evening' }),
       expect.objectContaining({ name: 'GermanTechJobs', tier: 'partner' }),
+      expect.objectContaining({ name: 'JetBrains', tier: 'partner' }),
       expect.objectContaining({ name: 'Liquid Reply', tier: 'organizer' }),
       expect.objectContaining({ name: 'white duck GmbH', tier: 'organizer' }),
     ]);
