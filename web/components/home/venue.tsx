@@ -20,10 +20,10 @@ import { SECTION_TONE_CLASS, type SectionTone } from '@/lib/section-backgrounds'
 import { cn } from '@/lib/utils';
 
 const VENUE_IMAGES = [
-  '/images/venue/venue-1.jpg',
-  '/images/venue/venue-2.jpg',
-  '/images/venue/venue-3.jpg',
-  '/images/venue/venue-4.jpg',
+  '/images/venue/venue-1.webp',
+  '/images/venue/venue-2.webp',
+  '/images/venue/venue-3.webp',
+  '/images/venue/venue-4.webp',
 ];
 
 const MAPS_URL =

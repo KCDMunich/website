@@ -19,7 +19,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Anela Avdibegovic",
     role: "Marketing Manager",
     organization: "white duck",
-    photo: "/images/team/anela_a.jpeg",
+    photo: "/images/team/anela_a.webp",
     linkedin: "https://www.linkedin.com/in/anela-avdibegovic/",
   },
   {
@@ -27,7 +27,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Lesya Körbächer",
     role: "Scrum Master · SAFe Agilist",
     organization: "Agile Transformation Advisory",
-    photo: "/images/team/LesyaKoerbaecher.jpeg",
+    photo: "/images/team/LesyaKoerbaecher.webp",
     linkedin: "https://www.linkedin.com/in/lesyaromanyuk/",
   },
   {
@@ -35,7 +35,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Martin Brandl",
     role: "CTO",
     organization: "white duck",
-    photo: "/images/team/martin.jpeg",
+    photo: "/images/team/martin.webp",
     linkedin: "https://www.linkedin.com/in/mbrandl/",
   },
   {
@@ -43,7 +43,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Markus Sümmchen",
     role: "CEO",
     organization: "white duck",
-    photo: "/images/team/markus.jpeg",
+    photo: "/images/team/markus.webp",
     linkedin: "https://www.linkedin.com/in/msuemmchen/",
   },
   {
@@ -51,7 +51,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Max Körbächer",
     role: "Co-founder · CNCF Ambassador",
     organization: "Liquid Reply",
-    photo: "/images/team/max_k.jpg",
+    photo: "/images/team/max_k.webp",
     linkedin: "https://www.linkedin.com/in/maxkoerbaecher/",
   },
   {
@@ -59,7 +59,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Nico Meisenzahl",
     role: "COO",
     organization: "white duck",
-    photo: "/images/team/nico.png",
+    photo: "/images/team/nico.webp",
     linkedin: "https://www.linkedin.com/in/nicomeisenzahl/",
   },
   {
@@ -67,7 +67,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Suad Wolgram",
     role: "Product Manager & Software Engineer",
     organization: "white duck",
-    photo: "/images/team/swo_kcd.jpg",
+    photo: "/images/team/swo_kcd.webp",
     linkedin: "https://www.linkedin.com/in/suadwolgram/",
   },
 ];
